@@ -43,7 +43,7 @@ The scenes share the camera, quality and debug views, which carry over when you 
 
 - **Run:** `npm install`, then `npm run dev`. The site uses Vite and requires a WebGL2 browser.
 - **Build:** `npm run build`; `npm run preview` serves the production output locally.
-- **Shadertoy:** paste any shader file into the Image tab, or use the page's "Copy code" button. The app bundles scene source directly from `shaders/`.
+- **Shadertoy:** paste any shader file into the Image tab, or use the page's "Copy code" button. The app takes scene source directly from `shaders/` and fetches each one when its scene is first shown.
 - **Publish:** run the **Publish to GitHub Pages** workflow manually from the Actions tab.
 - **Check:** `node tools/check.mjs [scene] [outDir]` (Node 22+, Chrome). It serves the page with Vite and tests distance safety, popping, step budget, looks, effects and controls, and saves PNGs if you name a folder.
 - **Write a scene:** the agent skill in `.agents/skills/diorama-scene/` holds the rules, a checker for the page (`scripts/scene.mjs`) and one for the FBX in Blender (`scripts/blender_check.py`).

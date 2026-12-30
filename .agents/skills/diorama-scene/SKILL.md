@@ -13,7 +13,7 @@ Paths are relative to the repo root. `docs/ARCHITECTURE.md` explains the design;
 
 1. **Plan** what time does. Annual scenes span one year; story scenes have `ages`. Decide the 7–8 moments worth stopping at: they become the chapters, and also the test moments.
 2. **Copy the nearest existing scene** and replace its content. Never start from an empty file: the passes, camera, march, shadow, cone and safety code must keep their exact form. Good starting points: `temple.glsl` (annual, water), `mars.glsl` (ages, water), `city.glsl` (ages, repeated lots), `undergrowth.glsl` (dense small things), `maya.glsl` (a room seen from inside).
-3. **Register** it: import and entry in `src/shaderSources.ts`, then `SCENES` in `src/engine.ts` (chapters, `wet`, `near`; `ages` with `beats` for a story), and a score in `SCORES` in `src/sound.ts`. For a story, record the captions with `tools/narrate.mjs`.
+3. **Register** it: `SCENES` in `src/engine.ts`, under the name of its file in `shaders/` (chapters, `wet`, `near`; `ages` with `beats` for a story), and a score in `SCORES` in `src/sound.ts`. For a story, record the captions with `tools/narrate.mjs`.
 4. **Build in layers**: ground, large shapes, small things, life, light. After each layer run `--lint` and `--only compile,safety`. An error is easy to find in the last layer and hard to find in 800 lines.
 5. **Check** in the page, then **in Blender** (below). Look at the pictures yourself; the numbers cannot tell you that a scene is dull or a hat floats.
 6. **Document**: a row in the README table and a section in `docs/ARCHITECTURE.md`, and the scene name in `ALL` in `tools/export.mjs`.

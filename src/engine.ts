@@ -326,7 +326,7 @@ for (const option of document.querySelectorAll('[data-view-mode]')) option.oncli
 for (const option of document.querySelectorAll('[data-quality-mode]')) option.onclick = () => { S.quality = option.dataset.qualityMode; dirty = true; };
 for (const k in SCENES) $('go-' + k).onclick = () => { $('sceneToggle').click(); if (k !== scene) location.hash = k; };
 $('panel').onsubmit = e => e.preventDefault();
-const source = k => SCENE_SOURCES[k];
+const sources = {}, source = k => sources[k];      // filled by load()
 
 // ---- Camera ----
 const cv = $('view'), pts = new Map();
@@ -454,11 +454,16 @@ function init(){
   gl.bindVertexArray(gl.createVertexArray());
   load();
 }
-// Compiles a scene the first time it is shown. The clock, camera and settings carry over.
-function load(){
+// Fetches and compiles a scene the first time it is shown. The clock, camera and settings carry over.
+async function load(){
   const k = scene, par = gl.getExtension('KHR_parallel_shader_compile');
   chapters(); ready = false;
   $('msg').textContent = progs[k] ? '' : 'Compiling the shader. The first load can take up to half a minute on some GPUs.';
+  if (!sources[k]){
+    try { sources[k] = await SCENE_SOURCES[k](); }
+    catch (e) { if (k === scene) $('msg').textContent = 'The scene could not be loaded. Check the connection and reload the page.'; console.error(e); return; }
+    if (gl.isContextLost() || k !== scene) return;       // another load() has taken over, or will
+  }
   const p = progs[k] ??= sceneProgram(source(k));
   const poll = () => {
     if (gl.isContextLost() || k !== scene) return;

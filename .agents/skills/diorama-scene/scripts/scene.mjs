@@ -24,10 +24,10 @@ let failed = 0;
 const report = (ok, text) => { if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`); return ok; }, note = text => console.log('note ' + text);
 
 // ---- How the scene is registered ----
-const engine = readFileSync(join(root, 'src/engine.ts'), 'utf8'), sources = readFileSync(join(root, 'src/shaderSources.ts'), 'utf8');
+const engine = readFileSync(join(root, 'src/engine.ts'), 'utf8');
 const SCENES = new Function(engine.match(/const SCENES = \{[\s\S]*?\n\};/)[0] + ' return SCENES;')();
-const path = sources.match(new RegExp(`import ${scene} from '\\.\\./(shaders/[^?']+)\\?raw'`))?.[1], meta = SCENES[scene];
-if (!path || !meta) { report(false, `${scene} is not registered: ${path ? '' : 'import it in src/shaderSources.ts. '}${meta ? '' : 'Add it to SCENES in src/engine.ts.'}`); process.exit(1); }
+const path = `shaders/${scene}.glsl`, found = existsSync(join(root, path)), meta = SCENES[scene];
+if (!found || !meta) { report(false, `${scene} is not registered: ${found ? '' : `write ${path}. `}${meta ? '' : 'Add it to SCENES in src/engine.ts.'}`); process.exit(1); }
 const src = readFileSync(join(root, path), 'utf8'), code = src.replace(/\/\/.*$/gm, '');
 // Yearly scenes name stretches of the year instead of moments: stand in the middle of each, at noon or in the middle of its hours.
 if (!meta.chapters && meta.spans) meta.chapters = meta.spans.map(([name, from, to, hours, first]) => { const [a, b] = hours || [12, 12]; return [name, first ?? (from ? 2 : 0), (from + to)/2, (a + (b < a ? b + 24 : b))/2 % 24]; });

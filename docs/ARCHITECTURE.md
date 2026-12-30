@@ -616,6 +616,6 @@ In front of the line `FOOT` no mountain matters, so `map()` skips them there and
 ## Adding a scene
 
 1. Write `shaders/name.glsl` with `setClock(t, age, day)`, `render(frag, res, cam)` and `mainImage`.
-2. Add the scene source import and entry to `SCENE_SOURCES` in `src/shaderSources.ts`, then add its metadata to `SCENES` in `src/engine.ts`: `wet` for rain windows, `sound` for beds and calls, `spans` for the names on the timeline, or for a story `ages` and one chapter per age.
+2. Add its metadata to `SCENES` in `src/engine.ts`, under the same name as the file: `wet` for rain windows, `sound` for beds and calls, `spans` for the names on the timeline, or for a story `ages` and one chapter per age.
 3. Add its chapter cases and a safety sabotage to `tools/check.mjs`.
 4. Sample dry land in `safetyTest` too. If the water lies far below the ground, random points rarely hit the surface, and a broken terrain passes unseen. The newer scenes take some samples just under it.
