@@ -1,36 +1,43 @@
 # dioramarch
 
-Tabletop dioramas raymarched in real time. In each one, geometry, materials and life are all one function of space and time, f(x, y, z, t).
+<p align="center">
+  <a href="https://nauja.github.io/dioramarch/"><img src="public/og-image.jpg" alt="Open the dioramarch demo"></a><br>
+  <a href="https://nauja.github.io/dioramarch/">Open the live demo</a>
+</p>
 
-| Scene | Shader | Address | What time does |
-|---|---|---|---|
-| Village | `shaders/village.glsl` | `index.html#village` | houses rise, trees bloom and shed, snow settles, villagers walk home, a balloon festival in summer, a market on the plaza in winter |
-| Harbour | `shaders/harbour.glsl` | `index.html#harbour` | tides, gales, a small fleet, a whale, pack ice, a mountain that changes with the seasons, a sweeping light, aurora, a ghost ship on foggy autumn nights |
-| Saga | `shaders/saga.glsl` | `index.html#saga` | two Nordic kingdoms through eight ages: landing, raids, castles, a siege, plague, cannons, union |
-| Lake | `shaders/lake.glsl` | `index.html#lake` | a fisherman's day, ice fishing, ducks, heron, deer, fish, lilies, reeds, birches, mist, fireflies, a bear with two cubs, a camper's tent and fire |
-| Beach | `shaders/beach.glsl` | `index.html#beach` | breaking waves and tides, a surfer, sandcastles, bonfires, glowing plankton, turtles nesting and hatching, dolphins, storms, a lantern festival |
-| Volcano | `shaders/volcano.glsl` | `index.html#volcano` | an island through eight ages: a vent on the sea bed, birth, lava, jungle, a temple, an eruption, a crater lake; cut open to show the magma |
-| Temple | `shaders/temple.glsl` | `index.html#temple` | a temple on a mountain: three terraces below snowy peaks, one long stair under torii gates, a pagoda, a hall on a timber stage over the drop, a bridge across a gorge with a waterfall, a koi pond; cherry blossom, summer rain, fireflies, floating lanterns, red maples, snow |
-| Oasis | `shaders/oasis.glsl` | `index.html#oasis` | drifting dunes, a caravan, a sandstorm that uncovers a buried temple, one rare rain, the desert in bloom, campfire and stars |
-| Railway | `shaders/railway.glsl` | `index.html#railway` | a steam train on a loop line: station, tunnel, viaduct, level crossing, balloon, golden larches, snow, lit carriages at night |
-| Cemetery | `shaders/cemetery.glsl` | `index.html#cemetery` | an old cemetery on foggy hills: crooked graves, bare trees, a leaning chapel, a crypt, crows that rise together and come back; a keeper with a lantern, a summer thunderstorm, pumpkins that ripen, and Halloween night with carved lanterns, ghosts, a witch, a full moon and a hand in the open grave |
-| Dinosaurs | `shaders/dinosaurs.glsl` | `index.html#dinosaurs` | a valley through eight ages: a nest hatches, long-necks circle the lake, a tyrannosaur follows two triceratops, a volcano opens, a new star grows, one night it lands; ash, ferns again, and a dig that puts the hunter back on its feet |
-| Christmas | `shaders/christmas.glsl` | `index.html#christmas` | a mountain village round a great tree: chalets under snow, a market, skaters, skiers and a cable car; a sleigh crosses the moon on Christmas Eve; crocuses, cows and golden larches the rest of the year |
-| Pirates | `shaders/pirates.glsl` | `index.html#pirates` | a cove with a skull for a rock, in eight ages: a galleon at anchor, buried gold, a tavern on stilts, a sea battle, a storm, a wreck, divers, and a child with a spade |
-| Wild West | `shaders/west.glsl` | `index.html#west` | one street under the red buttes, in eight ages: a nugget in the creek, tents, a town, the railway, a duel at noon, a train robbery, a ghost town, and a film about it all |
-| Arctic | `shaders/arctic.glsl` | `index.html#arctic` | a research station on the ice: a midnight sun and a polar night with aurora, sea ice that closes and breaks up, polar bears, narwhals, dog sleds and an icebreaker |
-| Egypt | `shaders/egypt.glsl` | `index.html#egypt` | five thousand years on the Nile in eight ages: a pyramid goes up stone by stone, a burial, tomb robbers, the yearly flood, sand up to the neck of the sphinx, diggers, balloons and a light show |
-| Islands | `shaders/islands.glsl` | `index.html#islands` | five islands floating above a sea of clouds: a castle, a mill, a great tree and a shrine, waterfalls into the sky, airships, a night of lanterns, a thunderstorm and a passing dragon |
-| Orbit | `shaders/station.glsl` | `index.html#station` | a ring turning above a planet, one orbit a day: modules added one by one, shuttles and a freighter, gardens under glass, asteroids, city lights and an aurora below |
-| Venice | `shaders/venice.glsl` | `index.html#venice` | a year on the canals: gondolas under a stone bridge, a domed church, the bell tower on its square, a regatta, high water, fog and carnival |
-| Fairground | `shaders/park.glsl` | `index.html#park` | a season at the fair: a big wheel, a wooden roller coaster, a carousel, flying chairs and a big top, neon at night, rain, and rust and snow when it is closed |
-| Mars | `shaders/mars.glsl` | `index.html#mars` | a colony in eight ages: landing, first crew, dust storm, domes, rocket launch, first rain, green Mars, open water |
-| Reef | `shaders/reef.glsl` | `index.html#reef` | a coral reef on the edge of a deep trench: terraced walls, a rock arch, a grotto and black smokers, with other species at each depth; growth, one spawning night, bleaching and recovery, a wreck, a diver, jellyfish that light the winter nights |
-| Undergrowth | `shaders/undergrowth.glsl` | `index.html#undergrowth` | a hand's width of forest floor at insect size: ferns, fly agarics and glowing bonnets, a hollow log with a toad, leaf-cutter ants and their nest in a cut bank, duelling beetles, a spider's web, a puddle, and dew on a leaf |
-| Lost temple | `shaders/maya.glsl` | `index.html#maya` | seen from inside: the hall of a Maya temple through eight ages: builders, a golden idol, the sealing, the jungle, a lost expedition, a professor with a hat, a boulder, and what he missed; darts, spikes, snakes, spiders, a rope bridge and a secret tomb |
-| City | `shaders/city.glsl` | `index.html#city` | one piece of land in eight ages: farm, market, old town, factories, motor cars, glass towers, neon rain, forest |
+Explore living tabletop worlds built entirely with real-time raymarching: there are no 3D models or meshes. Each scene is a shader that describes how space, materials and life change over time, turning a single function, f(x, y, z, t), into landscapes, weather, creatures and unfolding stories.
+
+## Scenes
 
 Every scene has one video-style timeline. Annual scenes span three years, from the first building to full growth; story scenes span all their ages. It drives the seasons, day/night and shader motion together. Point at the timeline to see the name of what is on at that moment.
+
+| Scene | Shader | What time does |
+|---|---|---|
+| Village | `shaders/village.glsl` | houses rise, trees bloom and shed, snow settles, villagers walk home, a balloon festival in summer, a market on the plaza in winter |
+| Harbour | `shaders/harbour.glsl` | tides, gales, a small fleet, a whale, pack ice, a mountain that changes with the seasons, a sweeping light, aurora, a ghost ship on foggy autumn nights |
+| Saga | `shaders/saga.glsl` | two Nordic kingdoms through eight ages: landing, raids, castles, a siege, plague, cannons, union |
+| Lake | `shaders/lake.glsl` | a fisherman's day, ice fishing, ducks, heron, deer, fish, lilies, reeds, birches, mist, fireflies, a bear with two cubs, a camper's tent and fire |
+| Beach | `shaders/beach.glsl` | breaking waves and tides, a surfer, sandcastles, bonfires, glowing plankton, turtles nesting and hatching, dolphins, storms, a lantern festival |
+| Volcano | `shaders/volcano.glsl` | an island through eight ages: a vent on the sea bed, birth, lava, jungle, a temple, an eruption, a crater lake; cut open to show the magma |
+| Temple | `shaders/temple.glsl` | a temple on a mountain: three terraces below snowy peaks, one long stair under torii gates, a pagoda, a hall on a timber stage over the drop, a bridge across a gorge with a waterfall, a koi pond; cherry blossom, summer rain, fireflies, floating lanterns, red maples, snow |
+| Oasis | `shaders/oasis.glsl` | drifting dunes, a caravan, a sandstorm that uncovers a buried temple, one rare rain, the desert in bloom, campfire and stars |
+| Railway | `shaders/railway.glsl` | a steam train on a loop line: station, tunnel, viaduct, level crossing, balloon, golden larches, snow, lit carriages at night |
+| Cemetery | `shaders/cemetery.glsl` | an old cemetery on foggy hills: crooked graves, bare trees, a leaning chapel, a crypt, crows that rise together and come back; a keeper with a lantern, a summer thunderstorm, pumpkins that ripen, and Halloween night with carved lanterns, ghosts, a witch, a full moon and a hand in the open grave |
+| Dinosaurs | `shaders/dinosaurs.glsl` | a valley through eight ages: a nest hatches, long-necks circle the lake, a tyrannosaur follows two triceratops, a volcano opens, a new star grows, one night it lands; ash, ferns again, and a dig that puts the hunter back on its feet |
+| Christmas | `shaders/christmas.glsl` | a mountain village round a great tree: chalets under snow, a market, skaters, skiers and a cable car; a sleigh crosses the moon on Christmas Eve; crocuses, cows and golden larches the rest of the year |
+| Pirates | `shaders/pirates.glsl` | a cove with a skull for a rock, in eight ages: a galleon at anchor, buried gold, a tavern on stilts, a sea battle, a storm, a wreck, divers, and a child with a spade |
+| Wild West | `shaders/west.glsl` | one street under the red buttes, in eight ages: a nugget in the creek, tents, a town, the railway, a duel at noon, a train robbery, a ghost town, and a film about it all |
+| Arctic | `shaders/arctic.glsl` | a research station on the ice: a midnight sun and a polar night with aurora, sea ice that closes and breaks up, polar bears, narwhals, dog sleds and an icebreaker |
+| Egypt | `shaders/egypt.glsl` | five thousand years on the Nile in eight ages: a pyramid goes up stone by stone, a burial, tomb robbers, the yearly flood, sand up to the neck of the sphinx, diggers, balloons and a light show |
+| Islands | `shaders/islands.glsl` | five islands floating above a sea of clouds: a castle, a mill, a great tree and a shrine, waterfalls into the sky, airships, a night of lanterns, a thunderstorm and a passing dragon |
+| Orbit | `shaders/station.glsl` | a ring turning above a planet, one orbit a day: modules added one by one, shuttles and a freighter, gardens under glass, asteroids, city lights and an aurora below |
+| Venice | `shaders/venice.glsl` | a year on the canals: gondolas under a stone bridge, a domed church, the bell tower on its square, a regatta, high water, fog and carnival |
+| Fairground | `shaders/park.glsl` | a season at the fair: a big wheel, a wooden roller coaster, a carousel, flying chairs and a big top, neon at night, rain, and rust and snow when it is closed |
+| Mars | `shaders/mars.glsl` | a colony in eight ages: landing, first crew, dust storm, domes, rocket launch, first rain, green Mars, open water |
+| Reef | `shaders/reef.glsl` | a coral reef on the edge of a deep trench: terraced walls, a rock arch, a grotto and black smokers, with other species at each depth; growth, one spawning night, bleaching and recovery, a wreck, a diver, jellyfish that light the winter nights |
+| Undergrowth | `shaders/undergrowth.glsl` | a hand's width of forest floor at insect size: ferns, fly agarics and glowing bonnets, a hollow log with a toad, leaf-cutter ants and their nest in a cut bank, duelling beetles, a spider's web, a puddle, and dew on a leaf |
+| Lost temple | `shaders/maya.glsl` | seen from inside: the hall of a Maya temple through eight ages: builders, a golden idol, the sealing, the jungle, a lost expedition, a professor with a hat, a boulder, and what he missed; darts, spikes, snakes, spiders, a rope bridge and a secret tomb |
+| City | `shaders/city.glsl` | one piece of land in eight ages: farm, market, old town, factories, motor cars, glass towers, neon rain, forest |
 
 The scenes share the camera, quality and debug views, which carry over when you switch.
 
@@ -113,3 +120,7 @@ In Volcano, Mars, Lost temple, City and Saga a narrator also reads the captions.
 ## Looks
 
 The **Look** menu restyles any scene: Natural, Cinema, Storybook, Engraving, Woodblock, Riso print, Pixel art. Press L to cycle, and use Strength to blend a look with the natural picture. To add one, add a line to `LOOKS` in `src/engine.ts`.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
